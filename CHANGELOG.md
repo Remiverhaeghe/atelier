@@ -22,6 +22,7 @@
 - Épaisseur de la plinthe dans les réglages (15 mm au départ)
 
 ### Ajouté
+- Dépenses réelles : « Envoyer à Home » écrit les dépenses saisies ici et le budget prévu dans un fichier commun, « Reprendre de Home » ajoute celles de Home (la pièce devant le libellé) sans jamais doubler ; format dans `docs/echange-chantier.md`
 - Animations : le plan Simple/Complet se fond d'un état à l'autre, la maison 3D se pose d'un quart de tour à l'ouverture. Tout s'arrête net quand le téléphone réduit les animations (`lib/ui/motion.dart`)
 - 3D de la pièce sobre au départ (sol, murs, ouvertures) ; « Détails » ajoute les meubles et les structures
 - Plan de la pièce en deux niveaux : « Simple » au départ (murs, ouvertures et cotes) et « Complet » (quadrillage, éléments fixes, meubles, lettres des coins), à basculer sous le plan

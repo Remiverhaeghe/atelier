@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../logic/chantier_exchange.dart';
 import '../logic/expenses.dart';
 import '../logic/goals.dart';
 import '../logic/receipt.dart';
@@ -9,7 +10,9 @@ import '../logic/shopping.dart';
 import '../logic/units.dart';
 import '../logic/worksite.dart';
 import '../storage/photo_store.dart';
+import 'climate_screen.dart' show TextFilePicker, pickTextFile;
 import 'photos.dart';
+import 'share_file.dart';
 import 'shopping_texts.dart';
 import 'theme.dart';
 
@@ -21,6 +24,9 @@ class ExpensesSection extends StatelessWidget {
     required this.planned,
     required this.onChanged,
     this.photos,
+    this.pickFile,
+    this.saveFile,
+    this.now,
   });
 
   final Worksite worksite;
@@ -29,6 +35,50 @@ class ExpensesSection extends StatelessWidget {
   final double planned;
   final ValueChanged<Worksite> onChanged;
   final PhotoTaker? photos;
+
+  /// Choix du fichier de Home à reprendre, et envoi du fichier pour Home (remplaçables en test).
+  final TextFilePicker? pickFile;
+  final Future<void> Function(String name, String content)? saveFile;
+
+  /// Horloge pour dater l'envoi.
+  final DateTime Function()? now;
+
+  Future<void> _exportHome() {
+    final vContent = chantierExportJson(worksite.expenses, planned, (now ?? DateTime.now)());
+    final vSave = saveFile;
+
+    return vSave == null
+        ? shareTextFile('atelier-chantier.json', vContent)
+        : vSave('atelier-chantier.json', vContent);
+  }
+
+  Future<void> _importHome(BuildContext pContext) async {
+    final vText = AppLocalizations.of(pContext);
+    final vMessenger = ScaffoldMessenger.of(pContext);
+    final vRaw = await (pickFile ?? pickTextFile)();
+    if (vRaw == null) {
+      return;
+    }
+    final vIncoming = parseChantierExpenses(vRaw);
+    if (vIncoming == null) {
+      vMessenger.showSnackBar(SnackBar(content: Text(vText.expenseImportBad)));
+
+      return;
+    }
+    final vMerged = mergeExpenses(worksite.expenses, vIncoming);
+    if (vMerged.added > 0) {
+      onChanged(worksite.copyWith(expenses: vMerged.expenses));
+    }
+    vMessenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          vMerged.added > 0
+              ? vText.expenseImportedHome(vMerged.added)
+              : vText.expenseImportNothingNew,
+        ),
+      ),
+    );
+  }
 
   Future<void> _add(BuildContext pContext) async {
     final vExpense = await showDialog<Expense>(
@@ -108,6 +158,23 @@ class ExpensesSection extends StatelessWidget {
               onPressed: () => _add(context),
               icon: const Icon(Icons.add),
               label: Text(vText.expenseAdd),
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  key: const Key('expense-export-home'),
+                  onPressed: _exportHome,
+                  icon: const Icon(Icons.upload_file),
+                  label: Text(vText.expenseExportHome),
+                ),
+                TextButton.icon(
+                  key: const Key('expense-import-home'),
+                  onPressed: () => _importHome(context),
+                  icon: const Icon(Icons.download),
+                  label: Text(vText.expenseImportHome),
+                ),
+              ],
             ),
           ],
         ),
