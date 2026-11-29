@@ -60,6 +60,8 @@ class ExpensesSection extends StatelessWidget {
       return;
     }
     final vIncoming = parseChantierExpenses(vRaw);
+    // Un message encore affiché retarderait celui-ci de plusieurs secondes
+    vMessenger.hideCurrentSnackBar();
     if (vIncoming == null) {
       vMessenger.showSnackBar(SnackBar(content: Text(vText.expenseImportBad)));
 
