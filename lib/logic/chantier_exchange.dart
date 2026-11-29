@@ -86,10 +86,7 @@ List<Expense>? parseChantierExpenses(String pText) {
 }
 
 /// Ajoute les dépenses pas encore connues (par identifiant) ; reprendre deux fois ne double rien.
-({List<Expense> expenses, int added}) mergeExpenses(
-  List<Expense> pKnown,
-  List<Expense> pIncoming,
-) {
+({List<Expense> expenses, int added}) mergeExpenses(List<Expense> pKnown, List<Expense> pIncoming) {
   final vIds = {for (final vExpense in pKnown) vExpense.id};
   final vNew = <Expense>[];
   for (final vExpense in pIncoming) {

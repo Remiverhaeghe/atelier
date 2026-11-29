@@ -14,7 +14,12 @@ String _home(List<Map<String, Object?>> pExpenses, {String pSource = 'home', int
 
 void main() {
   const vOwn = Expense(id: '17', label: 'Colle', amount: 12.5, date: '2026-11-10');
-  const vFromHome = Expense(id: 'home:1', label: 'Salon : Parquet', amount: 600, date: '2026-11-20');
+  const vFromHome = Expense(
+    id: 'home:1',
+    label: 'Salon : Parquet',
+    amount: 600,
+    date: '2026-11-20',
+  );
 
   test('l\'export garde les dépenses saisies ici et le budget prévu', () {
     final vJson =
@@ -32,7 +37,13 @@ void main() {
   test('les dépenses de Home reçoivent la pièce devant le libellé', () {
     final vParsed = parseChantierExpenses(
       _home([
-        {'id': 'home:1', 'date': '2026-11-20', 'room': 'Salon', 'label': ' Parquet ', 'amount': 600},
+        {
+          'id': 'home:1',
+          'date': '2026-11-20',
+          'room': 'Salon',
+          'label': ' Parquet ',
+          'amount': 600,
+        },
         {'id': '2', 'date': '2026-11-21', 'label': 'Vis', 'amount': 6},
         {'id': 'home:3', 'date': '2026-11-22', 'room': ' ', 'label': 'Colle', 'amount': 8},
       ]),
@@ -50,7 +61,9 @@ void main() {
     expect(parseChantierExpenses(_home([], pVersion: 2)), isNull);
     expect(parseChantierExpenses('{"format":"autre","version":1,"source":"home"}'), isNull);
     expect(
-      parseChantierExpenses('{"format":"chantier-depenses","version":1,"source":"home","expenses":3}'),
+      parseChantierExpenses(
+        '{"format":"chantier-depenses","version":1,"source":"home","expenses":3}',
+      ),
       isNull,
     );
   });
@@ -73,7 +86,10 @@ void main() {
   });
 
   test('la reprise ne double jamais une dépense', () {
-    final vIncoming = [vFromHome, const Expense(id: 'home:2', label: 'Vis', amount: 6, date: '2026-11-22')];
+    final vIncoming = [
+      vFromHome,
+      const Expense(id: 'home:2', label: 'Vis', amount: 6, date: '2026-11-22'),
+    ];
 
     final vFirst = mergeExpenses([vOwn], vIncoming);
     expect(vFirst.added, 2);
@@ -86,7 +102,8 @@ void main() {
 
   test('un aller-retour ne renvoie pas à Home ce qui vient de Home', () {
     final vMerged = mergeExpenses([vOwn], [vFromHome]).expenses;
-    final vBack = jsonDecode(chantierExportJson(vMerged, 0, DateTime(2026, 11, 29)))['expenses'] as List;
+    final vBack =
+        jsonDecode(chantierExportJson(vMerged, 0, DateTime(2026, 11, 29)))['expenses'] as List;
 
     expect(vBack.map((pRow) => (pRow as Map)['id']), ['17']);
   });
