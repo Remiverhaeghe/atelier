@@ -4,6 +4,8 @@ library;
 import 'dart:convert';
 
 import 'expenses.dart';
+import 'room_shopping.dart';
+import 'shopping.dart';
 
 const chantierFormat = 'chantier-depenses';
 
@@ -13,13 +15,38 @@ const homeIdPrefix = 'home:';
 final _dateForm = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
 /// Fichier d'échange : les dépenses saisies ici (pas celles reprises de Home) et le budget prévu.
-String chantierExportJson(List<Expense> pExpenses, double pPlanned, DateTime pNow) =>
-    const JsonEncoder.withIndent('  ').convert({
+///
+/// [pShopping] ajoute les achats de chaque pièce (`shopping`) avec le nom donné par [pLabel] ;
+/// l'identifiant d'une ligne est `atelier:<pièce>:<article>`, stable d'un envoi à l'autre pour que
+/// Home ne la double pas.
+String chantierExportJson(
+  List<Expense> pExpenses,
+  double pPlanned,
+  DateTime pNow, {
+  List<RoomShopping> pShopping = const [],
+  String Function(ShoppingItem pItem)? pLabel,
+}) => const JsonEncoder.withIndent('  ').convert({
       'format': chantierFormat,
       'version': 1,
       'source': 'atelier',
       'exportedAt': pNow.toIso8601String(),
       'planned': pPlanned,
+      if (pShopping.isNotEmpty)
+        'shopping': [
+          for (final vRoom in pShopping)
+            {
+              'room': vRoom.room.name,
+              'lines': [
+                for (final vLine in vRoom.lines)
+                  {
+                    'id': 'atelier:${vRoom.room.name}:${vLine.item.name}',
+                    'label': pLabel == null ? vLine.item.name : pLabel(vLine.item),
+                    'quantity': vLine.quantity,
+                    if (vLine.unitPrice != null) 'unitPrice': vLine.unitPrice,
+                  },
+              ],
+            },
+        ],
       'expenses': [
         for (final vExpense in pExpenses)
           if (!vExpense.id.startsWith(homeIdPrefix))

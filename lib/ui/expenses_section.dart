@@ -43,8 +43,15 @@ class ExpensesSection extends StatelessWidget {
   /// Horloge pour dater l'envoi.
   final DateTime Function()? now;
 
-  Future<void> _exportHome() {
-    final vContent = chantierExportJson(worksite.expenses, planned, (now ?? DateTime.now)());
+  Future<void> _exportHome(BuildContext pContext) {
+    final vText = AppLocalizations.of(pContext);
+    final vContent = chantierExportJson(
+      worksite.expenses,
+      planned,
+      (now ?? DateTime.now)(),
+      pShopping: shoppingByRoom(worksite),
+      pLabel: (pItem) => itemLabel(vText, pItem),
+    );
     final vSave = saveFile;
 
     return vSave == null
@@ -166,7 +173,7 @@ class ExpensesSection extends StatelessWidget {
               children: [
                 TextButton.icon(
                   key: const Key('expense-export-home'),
-                  onPressed: _exportHome,
+                  onPressed: () => _exportHome(context),
                   icon: const Icon(Icons.upload_file),
                   label: Text(vText.expenseExportHome),
                 ),

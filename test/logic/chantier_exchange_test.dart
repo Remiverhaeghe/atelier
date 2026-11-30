@@ -2,7 +2,12 @@ import 'dart:convert';
 
 import 'package:atelier/logic/chantier_exchange.dart';
 import 'package:atelier/logic/expenses.dart';
+import 'package:atelier/logic/room_shopping.dart';
+import 'package:atelier/logic/shopping.dart';
+import 'package:atelier/logic/worksite.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/rooms.dart';
 
 String _home(List<Map<String, Object?>> pExpenses, {String pSource = 'home', int pVersion = 1}) =>
     jsonEncode({
@@ -32,6 +37,41 @@ void main() {
     expect(vJson['expenses'], [
       {'id': '17', 'date': '2026-11-10', 'label': 'Colle', 'amount': 12.5},
     ]);
+  });
+
+  test('l\'export joint les achats par pièce, avec des identifiants stables', () {
+    final vWorksite = Worksite(
+      id: 'maison',
+      name: 'Maison',
+      rooms: [rectangleRoom()],
+      prices: const {'parquetPacks': 30.5},
+    );
+    String export() => chantierExportJson(
+      const [],
+      0,
+      DateTime(2026, 11, 29),
+      pShopping: shoppingByRoom(vWorksite),
+      pLabel: (pItem) => 'Article ${pItem.name}',
+    );
+    final vShopping = (jsonDecode(export()) as Map<String, dynamic>)['shopping'] as List;
+    final vRoom = vShopping.single as Map<String, dynamic>;
+    final vLines = vRoom['lines'] as List;
+    final vPacks = vLines.cast<Map<String, dynamic>>().firstWhere(
+      (pLine) => pLine['id'] == 'atelier:Salon:parquetPacks',
+    );
+
+    expect(vRoom['room'], 'Salon');
+    expect(vPacks['label'], 'Article parquetPacks');
+    expect(vPacks['unitPrice'], 30.5);
+    expect(vPacks['quantity'], greaterThan(0));
+    expect(export(), export());
+  });
+
+  test('sans achats, l\'export n\'a pas de clé shopping', () {
+    final vJson =
+        jsonDecode(chantierExportJson(const [], 0, DateTime(2026, 11, 29))) as Map<String, dynamic>;
+
+    expect(vJson.containsKey('shopping'), isFalse);
   });
 
   test('les dépenses de Home reçoivent la pièce devant le libellé', () {

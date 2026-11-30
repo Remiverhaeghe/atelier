@@ -21,6 +21,23 @@ Atelier suit le chantier, Home suit les dépenses par pièce. Pour ne pas saisir
 - `plannedByRoom` : budget prévu par pièce, écrit par Home seulement. Atelier écrit à la place `planned`, un total, que Home ignore. Atelier ignore `plannedByRoom`.
 - `expenses` : `id` stable et non vide, `date` au format `AAAA-MM-JJ`, `label` non vide, `amount` numérique supérieur à zéro. `room` et `kind` sont facultatifs (`materials`, `labour`, `other`).
 
+## Achats par pièce (Atelier vers Home)
+
+Le fichier d'Atelier peut porter `shopping`, la liste de courses de chaque pièce :
+
+```json
+"shopping": [
+  {"room": "Salon", "lines": [
+    {"id": "atelier:Salon:parquetPacks", "label": "Paquets de parquet", "quantity": 7, "unitPrice": 30.5}
+  ]}
+]
+```
+
+- `id` : `atelier:<pièce>:<article>`, identique d'un envoi à l'autre ; Home met la ligne à jour au lieu de la doubler et garde ce qu'il a coché.
+- `unitPrice` n'est écrit que si le prix est saisi. Home ne connaît aucun prix de lui-même.
+- Une ligne qui n'est plus dans le fichier disparaît de Home sauf si elle est cochée.
+- Home n'écrit jamais `shopping` : les achats restent calculés par Atelier.
+
 ## Règles
 
 - Une dépense se reconnaît à son `id` : reprendre deux fois le même fichier n'ajoute rien.
