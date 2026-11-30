@@ -26,38 +26,38 @@ String chantierExportJson(
   List<RoomShopping> pShopping = const [],
   String Function(ShoppingItem pItem)? pLabel,
 }) => const JsonEncoder.withIndent('  ').convert({
-      'format': chantierFormat,
-      'version': 1,
-      'source': 'atelier',
-      'exportedAt': pNow.toIso8601String(),
-      'planned': pPlanned,
-      if (pShopping.isNotEmpty)
-        'shopping': [
-          for (final vRoom in pShopping)
-            {
-              'room': vRoom.room.name,
-              'lines': [
-                for (final vLine in vRoom.lines)
-                  {
-                    'id': 'atelier:${vRoom.room.name}:${vLine.item.name}',
-                    'label': pLabel == null ? vLine.item.name : pLabel(vLine.item),
-                    'quantity': vLine.quantity,
-                    if (vLine.unitPrice != null) 'unitPrice': vLine.unitPrice,
-                  },
-              ],
-            },
-        ],
-      'expenses': [
-        for (final vExpense in pExpenses)
-          if (!vExpense.id.startsWith(homeIdPrefix))
-            {
-              'id': vExpense.id,
-              'date': vExpense.date,
-              'label': vExpense.label,
-              'amount': vExpense.amount,
-            },
-      ],
-    });
+  'format': chantierFormat,
+  'version': 1,
+  'source': 'atelier',
+  'exportedAt': pNow.toIso8601String(),
+  'planned': pPlanned,
+  if (pShopping.isNotEmpty)
+    'shopping': [
+      for (final vRoom in pShopping)
+        {
+          'room': vRoom.room.name,
+          'lines': [
+            for (final vLine in vRoom.lines)
+              {
+                'id': 'atelier:${vRoom.room.name}:${vLine.item.name}',
+                'label': pLabel == null ? vLine.item.name : pLabel(vLine.item),
+                'quantity': vLine.quantity,
+                if (vLine.unitPrice != null) 'unitPrice': vLine.unitPrice,
+              },
+          ],
+        },
+    ],
+  'expenses': [
+    for (final vExpense in pExpenses)
+      if (!vExpense.id.startsWith(homeIdPrefix))
+        {
+          'id': vExpense.id,
+          'date': vExpense.date,
+          'label': vExpense.label,
+          'amount': vExpense.amount,
+        },
+  ],
+});
 
 /// Dépenses d'un fichier de Home ; null si ce n'est pas un échange de chantier de version 1.
 ///
