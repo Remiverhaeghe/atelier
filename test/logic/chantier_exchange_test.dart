@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:atelier/logic/chantier_exchange.dart';
 import 'package:atelier/logic/expenses.dart';
 import 'package:atelier/logic/room_shopping.dart';
-import 'package:atelier/logic/shopping.dart';
 import 'package:atelier/logic/worksite.dart';
 import 'package:flutter_test/flutter_test.dart';
 

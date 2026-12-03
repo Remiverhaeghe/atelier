@@ -6,6 +6,7 @@ import '../logic/chantier_exchange.dart';
 import '../logic/expenses.dart';
 import '../logic/goals.dart';
 import '../logic/receipt.dart';
+import '../logic/room_shopping.dart';
 import '../logic/shopping.dart';
 import '../logic/units.dart';
 import '../logic/worksite.dart';
