@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Aucune permission réseau : tout reste sur le téléphone. -->
+    <!-- Réseau : seulement pour le pont vers le PC de la maison (adresses privées, à la demande) ;
+         rien ne part sur Internet. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Le lecteur vidéo ajoute l'état du réseau ; Atelier ne lit que des vidéos du téléphone. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <!-- Notifications de fin d'attente, reprogrammées après un redémarrage du téléphone. -->

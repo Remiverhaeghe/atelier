@@ -18,4 +18,4 @@ Pour suivre le chantier : budget, courses par magasin, tickets reliés aux achat
 
 Un télémètre laser Bosch en Bluetooth peut remplir les longueurs. Le plan s'exporte en 3D (glTF), en DXF et pour Home Assistant.
 
-Tout reste sur le téléphone : pas de compte, pas de publicité, et pas de permission Internet.
+Tout reste sur le téléphone : pas de compte, pas de publicité, rien d'envoyé sur Internet.
