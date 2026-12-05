@@ -2,7 +2,7 @@
 
 Application Android pour préparer ses travaux sans erreur : coupes, quantités et budget d'un chantier, de la pièce saisie mur par mur jusqu'au bilan de fin de chantier.
 
-Tout reste sur le téléphone, sans compte ni connexion : l'appli n'a pas la permission Internet.
+Tout reste sur le téléphone, sans compte : rien n'est envoyé sur Internet. La seule permission réseau sert au pont vers l'ordinateur de la maison, à la demande (voir docs/securite.md).
 
 ## Sur iPhone
 

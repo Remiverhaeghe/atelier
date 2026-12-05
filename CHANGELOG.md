@@ -22,6 +22,7 @@
 - Épaisseur de la plinthe dans les réglages (15 mm au départ)
 
 ### Ajouté
+- Pont vers le PC : « Tout envoyer au PC » (À propos) dépose les chantiers, les réglages, le stock de l'atelier et le journal des plantages sur l'ordinateur de la maison par le Wi-Fi, avec le récepteur `tool/recevoir_diagnostic.py`. Ajoute la permission réseau, limitée aux adresses privées et à la demande
 - Animations : le plan Simple/Complet se fond d'un état à l'autre, la maison 3D se pose d'un quart de tour à l'ouverture. Tout s'arrête net quand le téléphone réduit les animations (`lib/ui/motion.dart`)
 - 3D de la pièce sobre au départ (sol, murs, ouvertures) ; « Détails » ajoute les meubles et les structures
 - Plan de la pièce en deux niveaux : « Simple » au départ (murs, ouvertures et cotes) et « Complet » (quadrillage, éléments fixes, meubles, lettres des coins), à basculer sous le plan
