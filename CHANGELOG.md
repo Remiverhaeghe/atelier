@@ -3,6 +3,9 @@
 ## Non publié
 
 ### Modifié
+- Unités : la pergola (espacements des chevrons et des poteaux), les hauteurs de la cuisine et la distance du lit dans le calcul de soleil suivent l'unité choisie dans les réglages
+- Plinthes : « Prochaine coupe » suit l'ordre des barres (une barre sciée jusqu'au bout), indique la barre et le nombre de coupes qui lui restent, et écrit la longueur dans l'unité choisie
+- Plinthes : la carte « Prochaine coupe » donne la chute de la barre en cours ; le mode chantier (lu à voix haute aussi) suit le même ordre et énumère ce qui reste à couper dans la barre ; la liste de coupes en PDF ajoute le détail des barres avec leurs chutes
 - Unités : la mezzanine (hauteurs, solives, poteaux, poutre) et les chevrons de toiture suivent l'unité choisie dans les réglages
 - Unités : les résultats du faux plafond et de la porte (bloc-porte, jeux, poignée) suivent l'unité choisie dans les réglages
 - Unités : les coupes du carrelage et de la faïence, les rangées de pose, la liste de coupe de l'étagère et du placard suivent l'unité choisie dans les réglages
@@ -18,11 +21,14 @@
 - Message de fermeture du contour plus simple quand les mesures sont approximatives
 
 ### Corrigé
+- Angles : affichés à une décimale au plus (44,7° au lieu de 44,69999…°), partout où ils apparaissent (murs, onglets, marges, pente)
 - Plinthes : la barre est comptée sur la longueur réellement à tailler, pas seulement sur la mesure au dos. Un onglet dont la pointe longue est sur la face (coin sortant, bout d'un biseau de jonction) déborde de l'épaisseur de la plinthe fois la tangente de l'angle (15 mm à 45° pour 15 mm d'épaisseur) : un mur de deux barres exactes passe à trois morceaux au lieu de deux morceaux qui ne tenaient pas
 - Épaisseur de la plinthe dans les réglages (15 mm au départ)
 
 ### Ajouté
 - Pont vers le PC : « Tout envoyer au PC » (À propos) dépose les chantiers, les réglages, le stock de l'atelier et le journal des plantages sur l'ordinateur de la maison par le Wi-Fi, avec le récepteur `tool/recevoir_diagnostic.py`. Ajoute la permission réseau, limitée aux adresses privées et à la demande
+- Dépenses réelles : « Envoyer à Home » joint aussi la liste de courses de chaque pièce (article, quantité, prix saisi) avec des identifiants stables, pour que Home l'affiche sans la doubler ; format dans `docs/echange-chantier.md`
+- Dépenses réelles : « Envoyer à Home » écrit les dépenses saisies ici et le budget prévu dans un fichier commun, « Reprendre de Home » ajoute celles de Home (la pièce devant le libellé) sans jamais doubler ; format dans `docs/echange-chantier.md`
 - Animations : le plan Simple/Complet se fond d'un état à l'autre, la maison 3D se pose d'un quart de tour à l'ouverture. Tout s'arrête net quand le téléphone réduit les animations (`lib/ui/motion.dart`)
 - 3D de la pièce sobre au départ (sol, murs, ouvertures) ; « Détails » ajoute les meubles et les structures
 - Plan de la pièce en deux niveaux : « Simple » au départ (murs, ouvertures et cotes) et « Complet » (quadrillage, éléments fixes, meubles, lettres des coins), à basculer sous le plan
