@@ -22,6 +22,7 @@
 - Épaisseur de la plinthe dans les réglages (15 mm au départ)
 
 ### Ajouté
+- Suivi d'humidité : un feu vert pour le parquet et la peinture, d'après la dernière semaine relevée (sec, stable, au moins 5 jours) ; un indicateur, le taux du support se contrôle à part
 - Animations : le plan Simple/Complet se fond d'un état à l'autre, la maison 3D se pose d'un quart de tour à l'ouverture. Tout s'arrête net quand le téléphone réduit les animations (`lib/ui/motion.dart`)
 - 3D de la pièce sobre au départ (sol, murs, ouvertures) ; « Détails » ajoute les meubles et les structures
 - Plan de la pièce en deux niveaux : « Simple » au départ (murs, ouvertures et cotes) et « Complet » (quadrillage, éléments fixes, meubles, lettres des coins), à basculer sous le plan
