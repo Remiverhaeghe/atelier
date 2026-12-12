@@ -1,13 +1,14 @@
 # Sécurité et permissions
 
-Atelier garde tout sur le téléphone. Il n'a pas la permission Internet : il ne peut rien envoyer de lui-même. Les exports et partages passent par le menu de partage d'Android, toujours à la demande de l'utilisateur.
+Atelier garde tout sur le téléphone. Il n'envoie rien sur Internet : la seule permission réseau sert au pont vers le PC de la maison (voir plus bas), qui n'écrit qu'à une adresse du réseau privé et seulement après un appui. Les exports et partages passent par le menu de partage d'Android, toujours à la demande de l'utilisateur.
 
-La CI vérifie à chaque construction les permissions de l'APK (`aapt2 dump permissions`). Elle échoue si `android.permission.INTERNET` apparaît, ou si une permission n'est pas expliquée ici. Une dépendance qui en ajoute une ne passe donc pas inaperçue.
+La CI vérifie à chaque construction les permissions de l'APK (`aapt2 dump permissions`). Elle échoue si une permission n'est pas expliquée ici. Une dépendance qui en ajoute une ne passe donc pas inaperçue.
 
 ## Permissions demandées
 
 | Permission | Pourquoi | Quand |
 |---|---|---|
+| `android.permission.INTERNET` | Pont vers le PC de la maison : dépôt des fichiers de dépannage par HTTP, vers une adresse du réseau privé seulement (`isPrivateAddress`) | Sans demande ; l'envoi ne part qu'après un appui sur « Tout envoyer au PC » |
 | `android.permission.POST_NOTIFICATIONS` | Prévenir de la fin d'une attente (séchage, acclimatation) | Demandée à la première attente lancée, Android 13 et plus |
 | `android.permission.RECEIVE_BOOT_COMPLETED` | Reprogrammer les notifications après un redémarrage | Sans demande |
 | `android.permission.VIBRATE` | Vibration des notifications | Sans demande |
@@ -20,6 +21,10 @@ La CI vérifie à chaque construction les permissions de l'APK (`aapt2 dump perm
 | `android.permission.ACCESS_FINE_LOCATION` | Exigée par Android 11 et avant pour chercher un appareil Bluetooth ; la position n'est jamais lue | Demandée à l'ouverture du télémètre, Android 11 et avant |
 | `android.permission.ACCESS_COARSE_LOCATION` | Idem, ajoutée par la bibliothèque Bluetooth | Idem |
 | `fr.remiverhaeghe.atelier.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Ajoutée par AndroidX pour protéger les récepteurs internes de l'appli | Sans demande |
+
+## Pont vers le PC
+
+« Tout envoyer au PC » (À propos) dépose les chantiers, les réglages, le stock de l'atelier et le journal des plantages sur un petit récepteur Python lancé sur l'ordinateur (`tool/recevoir_diagnostic.py`, un dossier par appli). L'adresse doit être privée (10.x, 172.16 à 31.x, 192.168.x), le jeton part dans l'en-tête, chaque fichier est limité à 25 Mo, rien ne part sans appui. Le jeton reste dans `pont-pc.json`, hors des chantiers et de leurs sauvegardes, jamais envoyé ni journalisé. Le trafic est en clair sur le Wi-Fi de la maison : à n'utiliser que sur un réseau de confiance. Absent de la version web (une page sécurisée ne peut pas écrire en HTTP).
 
 ## Ce que l'appli ne fait pas
 

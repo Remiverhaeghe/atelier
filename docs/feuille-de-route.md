@@ -8,6 +8,7 @@ Suite des évolutions décidées le 26 novembre 2026, dans l'ordre. Cocher au fi
 - [x] Plinthes : une carte « Prochaine coupe » avec un seul bouton
 - [ ] Carrelage et mosaïque posés comme le parquet : plusieurs poses (droite, décalée, diagonale, chevrons, hexagones, plaques)
 - [x] Relevés de thermo-hygromètres repris automatiquement dans toutes les pièces, avec un stockage commun alimenté aussi par le futur projet domotique (fichier d'échange JSON dans `docs/echange-climat.md`)
+- [x] Dépenses de chantier échangées avec Home par un fichier commun (`docs/echange-chantier.md`) : envoi et reprise sans doublon
 - [ ] Animations reprises
 - [x] Plan de la pièce en deux niveaux, Simple et Complet
 - [x] 3D plus sobre, en partant de ce qui existe
