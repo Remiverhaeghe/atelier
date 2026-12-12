@@ -50,8 +50,14 @@ void main() {
   });
 
   test('un jour entre 65 et 70 % : on attend ; au-dessus de 70 % : humide', () {
-    expect(layingReadiness(log([60, 60, 67, 60, 60]), LayingWork.paint).verdict, LayingVerdict.wait);
-    expect(layingReadiness(log([60, 60, 72, 60, 60]), LayingWork.paint).verdict, LayingVerdict.damp);
+    expect(
+      layingReadiness(log([60, 60, 67, 60, 60]), LayingWork.paint).verdict,
+      LayingVerdict.wait,
+    );
+    expect(
+      layingReadiness(log([60, 60, 72, 60, 60]), LayingWork.paint).verdict,
+      LayingVerdict.damp,
+    );
   });
 
   test('seule la dernière semaine compte', () {
