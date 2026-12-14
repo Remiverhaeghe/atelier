@@ -280,10 +280,6 @@ jobs:
           vApk=$(ls build/app/outputs/flutter-apk/app-arm64-v8a-release.apk)
           "$vAapt" dump permissions "$vApk" | sed -n "s/.*name='\([^']*\)'.*/\1/p" | sort -u > permissions.txt
           cat permissions.txt
-          if grep -qx 'android.permission.INTERNET' permissions.txt; then
-            echo "::error::La permission INTERNET est apparue dans l'APK"
-            exit 1
-          fi
           # Les permissions expliquées sont écrites entre accents graves dans docs/securite.md
           vMissing=$(grep -v -x -F -f <(grep -o '`[A-Za-z0-9_.]*`' docs/securite.md | tr -d '`' | sort -u) permissions.txt || true)
           if [ -n "$vMissing" ]; then

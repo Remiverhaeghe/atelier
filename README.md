@@ -2,7 +2,7 @@
 
 Application Android pour préparer ses travaux sans erreur : coupes, quantités et budget d'un chantier, de la pièce saisie mur par mur jusqu'au bilan de fin de chantier.
 
-Tout reste sur le téléphone, sans compte ni connexion : l'appli n'a pas la permission Internet.
+Tout reste sur le téléphone, sans compte : rien n'est envoyé sur Internet. La seule permission réseau sert au pont vers l'ordinateur de la maison, à la demande (voir docs/securite.md).
 
 ## Sur iPhone
 
@@ -48,7 +48,7 @@ Le détail, version par version, est dans [CHANGELOG.md](CHANGELOG.md).
 | Chantier | Budget, courses par magasin, stock de l'atelier commun aux chantiers avec alertes de rachat, dépenses et tickets, échéancier, planning, temps passé, objectif du jour, attentes avec notification, widget d'écran d'accueil, carnet de la maison en PDF, avant / après, bilan, recherche dans toute l'appli, chantier partagé par fusion d'exports, dossier de revente (réseaux, solives, photos avant fermeture, références posées) |
 | Aide | Gestes de base animés (scier, raboter, percer, visser, poncer, mortaiser, mastic, cheville, placo, onglet, laser, joints de carrelage), caisse à outils du débutant, défauts du bois à repérer au magasin, lexique des mots du métier avec schémas en relief, conseils et tutos, erreurs fréquentes, sécurité avant de commencer, réseaux cachés, faire soi-même ou faire faire, niveau et pente au téléphone, par où commencer (niveau, outils, temps et erreurs par type de travaux), contrôles qualité à cocher avec photo, sécurité par outil, « je me suis trompé », mode apprentissage avec petits défis, bruit et voisinage |
 
-La suite est dans [ROADMAP.md](ROADMAP.md). Le format du plan exporté est décrit dans [docs/format-plan.md](docs/format-plan.md), l'export pour Home Assistant dans [docs/home-assistant.md](docs/home-assistant.md).
+La suite est dans [ROADMAP.md](ROADMAP.md). Le format du plan exporté est décrit dans [docs/format-plan.md](docs/format-plan.md), l'export pour Home Assistant dans [docs/home-assistant.md](docs/home-assistant.md), l'échange des dépenses avec Home dans [docs/echange-chantier.md](docs/echange-chantier.md).
 
 ## Installer sur le téléphone
 

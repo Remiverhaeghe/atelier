@@ -6,7 +6,7 @@ Atelier est une application Android de préparation de travaux, développée par
 
 ## Ce que l'application collecte
 
-Rien. Atelier ne crée pas de compte, n'affiche pas de publicité et n'intègre aucun outil de mesure d'audience ni de suivi des plantages. L'application ne demande pas la permission d'accéder à Internet : elle ne peut rien envoyer.
+Rien. Atelier ne crée pas de compte, n'affiche pas de publicité et n'intègre aucun outil de mesure d'audience ni de suivi des plantages. L'application n'envoie rien sur Internet. Sa permission réseau ne sert qu'au pont vers l'ordinateur de la maison : un envoi à la demande, vers une adresse du réseau privé que vous avez saisie, jamais ailleurs.
 
 ## Ce qui reste sur le téléphone
 

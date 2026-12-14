@@ -9,6 +9,7 @@ import '../state/worksites_controller.dart';
 import '../storage/backups.dart';
 import '../support/crash_log.dart';
 import 'backups_screen.dart';
+import 'pc_bridge_section.dart';
 import 'room_measure_picker.dart' show unitName;
 
 /// À propos, et journal des plantages à partager si quelque chose ne va pas.
@@ -61,6 +62,11 @@ class AboutScreen extends StatelessWidget {
               icon: const Icon(Icons.share),
               label: Text(vText.crashLogShare),
             ),
+          // Le dossier des données se déduit du journal : il n'existe pas sur le web
+          if (crashLog case final CrashLog vCrash) ...[
+            const SizedBox(height: 24),
+            PcBridgeSection(folder: vCrash.file.parent),
+          ],
         ],
       ),
     );
