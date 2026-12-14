@@ -40,16 +40,16 @@ void main() {
   testWidgets('Tout envoyer dépose les fichiers présents, sans le jeton', (pTester) async {
     final vLink = FakePcLink();
     await pTester.pumpWidget(
-      section(
-        vLink,
-        MemoryPcBridgeStore(const PcBridge(host: '192.168.1.20', token: 'abcdefgh')),
-      ),
+      section(vLink, MemoryPcBridgeStore(const PcBridge(host: '192.168.1.20', token: 'abcdefgh'))),
     );
 
     await pTester.tap(find.byKey(const Key('pc-send-all')));
     await waitFor(pTester, () => vLink.sent.length >= 2);
 
-    expect(vLink.sent.map((pSent) => pSent.$2), ['chantiers-20261207.json', 'plantages-20261207.txt']);
+    expect(vLink.sent.map((pSent) => pSent.$2), [
+      'chantiers-20261207.json',
+      'plantages-20261207.txt',
+    ]);
     expect(vLink.sent.any((pSent) => utf8.decode(pSent.$3).contains('secretsecret')), isFalse);
     expect(find.text('2 fichiers déposés sur le PC.'), findsOneWidget);
   });
@@ -57,10 +57,7 @@ void main() {
   testWidgets('un refus du PC s\'affiche', (pTester) async {
     final vLink = FakePcLink()..failWith = 'jeton refusé par le récepteur';
     await pTester.pumpWidget(
-      section(
-        vLink,
-        MemoryPcBridgeStore(const PcBridge(host: '192.168.1.20', token: 'abcdefgh')),
-      ),
+      section(vLink, MemoryPcBridgeStore(const PcBridge(host: '192.168.1.20', token: 'abcdefgh'))),
     );
 
     await pTester.tap(find.byKey(const Key('pc-send-all')));

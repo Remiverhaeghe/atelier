@@ -40,7 +40,10 @@ void main() {
       },
     );
 
-    expect(vFiles.map((pFile) => pFile.name), ['chantiers-20261207.json', 'reglages-20261207.json']);
+    expect(vFiles.map((pFile) => pFile.name), [
+      'chantiers-20261207.json',
+      'reglages-20261207.json',
+    ]);
     expect(packFileNames, isNot(contains('pont-pc.json')));
   });
 }

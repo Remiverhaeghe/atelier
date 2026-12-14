@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/climate_history.dart';
 import '../logic/indoor_climate.dart';
+import '../logic/laying_readiness.dart';
 import '../logic/units.dart';
 import 'share_file.dart';
 import 'theme.dart';
@@ -126,6 +127,7 @@ class _ClimateHistoryCardState extends State<ClimateHistoryCard> {
               ),
             ),
             Text(vText.climateHistoryHelp, style: vTheme.textTheme.bodySmall),
+            _LayingReadinessBlock(log: log),
             Wrap(
               spacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -356,4 +358,66 @@ class _HumidityPainter extends CustomPainter {
   @override
   bool shouldRepaint(_HumidityPainter pOld) =>
       pOld.days != days || pOld.worksOn != worksOn || pOld.other != other;
+}
+
+/// Feu vert pour le parquet et la peinture, d'après la dernière semaine relevée.
+class _LayingReadinessBlock extends StatelessWidget {
+  const _LayingReadinessBlock({required this.log});
+
+  final ClimateLog log;
+
+  @override
+  Widget build(BuildContext context) {
+    final vText = AppLocalizations.of(context);
+    final vTheme = Theme.of(context);
+
+    String vLine(LayingWork pWork) {
+      final vResult = layingReadiness(log, pWork);
+      final vWork = pWork == LayingWork.floor ? vText.layingFloor : vText.layingPaint;
+      final vMean = formatDecimal(vResult.mean.roundToDouble());
+      final vSpread = formatDecimal((vResult.spread * 10).roundToDouble() / 10);
+
+      return switch (vResult.verdict) {
+        LayingVerdict.notEnough => vText.layingNotEnough(layingMinDays, vResult.days),
+        LayingVerdict.ready => vText.layingReady(vWork, vMean, vResult.days, vSpread),
+        LayingVerdict.wait => vText.layingWait(vWork, vMean, vResult.days, vSpread),
+        LayingVerdict.damp => vText.layingDamp(vWork),
+      };
+    }
+
+    IconData vIcon(LayingWork pWork) => switch (layingReadiness(log, pWork).verdict) {
+      LayingVerdict.notEnough => Icons.hourglass_empty,
+      LayingVerdict.ready => Icons.check_circle_outline,
+      LayingVerdict.wait => Icons.schedule,
+      LayingVerdict.damp => Icons.water_drop_outlined,
+    };
+
+    final vFirst = layingReadiness(log, LayingWork.floor).verdict;
+    final vLines = vFirst == LayingVerdict.notEnough
+        ? [LayingWork.floor]
+        : [LayingWork.floor, LayingWork.paint];
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        key: const Key('laying-readiness'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(vText.layingTitle, style: vTheme.textTheme.titleSmall),
+          for (final vWork in vLines)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, right: 6),
+                  child: Icon(vIcon(vWork), size: 18),
+                ),
+                Expanded(child: Text(vLine(vWork), style: vTheme.textTheme.bodyMedium)),
+              ],
+            ),
+          Text(vText.layingHint, style: vTheme.textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
 }

@@ -26,6 +26,7 @@
 - Épaisseur de la plinthe dans les réglages (15 mm au départ)
 
 ### Ajouté
+- Suivi d'humidité : un feu vert pour le parquet et la peinture, d'après la dernière semaine relevée (sec, stable, au moins 5 jours) ; un indicateur, le taux du support se contrôle à part
 - Pont vers le PC : « Tout envoyer au PC » (À propos) dépose les chantiers, les réglages, le stock de l'atelier et le journal des plantages sur l'ordinateur de la maison par le Wi-Fi, avec le récepteur `tool/recevoir_diagnostic.py`. Ajoute la permission réseau, limitée aux adresses privées et à la demande
 - Dépenses réelles : « Envoyer à Home » joint aussi la liste de courses de chaque pièce (article, quantité, prix saisi) avec des identifiants stables, pour que Home l'affiche sans la doubler ; format dans `docs/echange-chantier.md`
 - Dépenses réelles : « Envoyer à Home » écrit les dépenses saisies ici et le budget prévu dans un fichier commun, « Reprendre de Home » ajoute celles de Home (la pièce devant le libellé) sans jamais doubler ; format dans `docs/echange-chantier.md`
