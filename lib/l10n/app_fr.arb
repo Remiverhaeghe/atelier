@@ -2425,6 +2425,7 @@
   "blownTarget": "Résistance thermique visée (m².K/W)",
   "blownHint": "R = 7 est le minimum demandé pour les aides en combles perdus, par un artisan RGE. Avant de souffler : capots sur les spots, écart autour du conduit de cheminée, trappe isolée, et un pare-vapeur si le plafond n'est pas étanche à l'air.",
   "warrantyTitle": "Garanties",
+  "warrantyShareJalon": "Envoyer les garanties à Jalon",
   "warrantyMenu": "Garanties",
   "warrantyAdd": "Noter une garantie",
   "warrantyEmpty": "Notez ici les garanties de vos achats et des travaux faits par un artisan.",
