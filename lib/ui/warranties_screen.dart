@@ -4,7 +4,9 @@ import '../l10n/gen/app_localizations.dart';
 import '../logic/goals.dart';
 import '../logic/units.dart';
 import '../logic/warranties.dart';
+import '../logic/warranty_exchange.dart';
 import '../state/worksites_controller.dart';
+import 'share_file.dart';
 import 'theme.dart';
 
 String warrantyKindLabel(AppLocalizations pText, WarrantyKind pKind) => switch (pKind) {
@@ -22,6 +24,7 @@ class WarrantiesScreen extends StatelessWidget {
     required this.controller,
     required this.worksiteId,
     this.today,
+    this.saveFile,
   });
 
   final WorksitesController controller;
@@ -29,6 +32,9 @@ class WarrantiesScreen extends StatelessWidget {
 
   /// Jour de référence ; aujourd'hui si absent, fixé dans les tests.
   final DateTime? today;
+
+  /// Envoi du fichier pour Jalon, remplaçable en test.
+  final Future<void> Function(String name, String content)? saveFile;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +49,22 @@ class WarrantiesScreen extends StatelessWidget {
         final vItems = sortedWarranties(vWorksite?.warranties ?? const []);
 
         return Scaffold(
-          appBar: AppBar(title: Text(vText.warrantyTitle)),
+          appBar: AppBar(
+            title: Text(vText.warrantyTitle),
+            actions: [
+              IconButton(
+                key: const Key('warranty-share-jalon'),
+                tooltip: vText.warrantyShareJalon,
+                icon: const Icon(Icons.ios_share),
+                onPressed: vItems.isEmpty
+                    ? null
+                    : () => (saveFile ?? shareTextFile)(
+                        'atelier-garanties.json',
+                        warrantiesExportJson(vItems, vToday),
+                      ),
+              ),
+            ],
+          ),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () async {
               final vNew = await showDialog<Warranty>(

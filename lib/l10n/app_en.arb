@@ -1541,6 +1541,7 @@
   "blownTarget": "Target thermal resistance (m².K/W)",
   "blownHint": "R = 7 is the minimum required for French grants for unconverted lofts, by an RGE-certified tradesperson. Before blowing: covers over spotlights, clearance around the chimney flue, insulated hatch, and a vapour barrier if the ceiling isn't airtight.",
   "warrantyTitle": "Warranties",
+  "warrantyShareJalon": "Send warranties to Jalon",
   "warrantyMenu": "Warranties",
   "warrantyAdd": "Note a warranty",
   "warrantyEmpty": "Note here the warranties for your purchases and for work done by a tradesperson.",
