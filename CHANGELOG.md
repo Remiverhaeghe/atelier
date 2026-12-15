@@ -3,6 +3,8 @@
 ## Non publié
 
 ### Ajouté
+- Plinthes : chaque morceau se repère sur le plan (surligné à sa place sur le mur, avec son numéro, repris dans la liste) ; un trait marque chaque jonction et une pastille jaune chaque bout coupé en angle
+- Plinthes : réglage « Jonctions droites » : deux morceaux d'un même mur se joignent par une coupe droite au lieu d'un biseau, seuls les coins de la pièce demandent un angle
 - Garanties : « Envoyer les garanties à Jalon » partage `atelier-garanties.json` (format `jalon-echeances`), que Jalon relit sans doublon ; voir `docs/echange-jalon.md`
 
 ### Modifié

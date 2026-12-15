@@ -53,10 +53,30 @@ class PlanFrame {
 /// Marge autour du plan : place pour les cotes, posées à l'extérieur des murs.
 double _margin(bool pCompact) => pCompact ? 6.0 : 40.0;
 
+/// Morceau de plinthe repéré sur le plan : son mur, où il commence et finit (en millimètres depuis
+/// le début du mur), et ses bouts coupés en angle.
+class PlanPiece {
+  const PlanPiece({
+    required this.wallIndex,
+    required this.fromMm,
+    required this.toMm,
+    this.angleAtStart = false,
+    this.angleAtEnd = false,
+  });
+
+  final int wallIndex;
+  final int fromMm;
+  final int toMm;
+  final bool angleAtStart;
+  final bool angleAtEnd;
+}
+
 /// Plan coté de la pièce, sur papier quadrillé ; [highlightWall] surligne un mur.
 ///
 /// En [compact], vignette sans quadrillage ni cotes, pour les listes. [markers] place les
-/// reprises ; [onTapPlan] reçoit l'endroit touché, en millimètres.
+/// reprises ; [onTapPlan] reçoit l'endroit touché, en millimètres. [pieces] marque les jonctions
+/// des morceaux de plinthe et leurs bouts en angle, [highlightPiece] surligne et numérote l'un
+/// d'eux.
 class RoomPlan extends StatelessWidget {
   const RoomPlan({
     super.key,
@@ -67,6 +87,8 @@ class RoomPlan extends StatelessWidget {
     this.onTapPlan,
     this.wallNumbers = true,
     this.simple = false,
+    this.pieces = const [],
+    this.highlightPiece,
   });
 
   final Room room;
@@ -81,6 +103,8 @@ class RoomPlan extends StatelessWidget {
   /// Plan allégé : murs, ouvertures et cotes seulement, sans quadrillage, éléments fixes, meubles
   /// ni lettres de coins.
   final bool simple;
+  final List<PlanPiece> pieces;
+  final int? highlightPiece;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +123,8 @@ class RoomPlan extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
       highlightWall: highlightWall,
+      pieces: pieces,
+      highlightPiece: highlightPiece,
       compact: compact,
       markers: markers,
       wallNumbers: wallNumbers,
@@ -168,6 +194,8 @@ class _RoomPlanPainter extends CustomPainter {
     required this.markerColor,
     required this.doneColor,
     this.highlightWall,
+    this.pieces = const [],
+    this.highlightPiece,
   });
 
   final List<PlanMarker> markers;
@@ -188,6 +216,8 @@ class _RoomPlanPainter extends CustomPainter {
   final TextStyle labelStyle;
   final bool compact;
   final int? highlightWall;
+  final List<PlanPiece> pieces;
+  final int? highlightPiece;
 
   @override
   void paint(Canvas pCanvas, Size pSize) {
@@ -305,6 +335,10 @@ class _RoomPlanPainter extends CustomPainter {
       }
 
       if (!compact) {
+        _paintPieces(pCanvas, vIndex, vAlong, vScale);
+      }
+
+      if (!compact) {
         final vMiddle = vLength / 2;
         if (wallNumbers && !simple) {
           _paintNumber(pCanvas, vAlong(vMiddle, 26 / vScale), '${vIndex + 1}', vHighlighted);
@@ -381,6 +415,48 @@ class _RoomPlanPainter extends CustomPainter {
 
     for (final vMarker in markers) {
       _paintMarker(pCanvas, vAt(vMarker.xMm.toDouble(), vMarker.yMm.toDouble()), vMarker);
+    }
+  }
+
+  /// Morceaux de plinthe du mur [pWall] : un trait à chaque jonction, une pastille jaune aux bouts
+  /// coupés en angle, et le morceau choisi surligné le long du mur avec son numéro.
+  void _paintPieces(
+    Canvas pCanvas,
+    int pWall,
+    Offset Function(double, [double]) pAlong,
+    double pScale,
+  ) {
+    final vTick = Paint()
+      ..color = colors.ink
+      ..strokeWidth = 1.5;
+    for (var vIndex = 0; vIndex < pieces.length; vIndex++) {
+      final vPiece = pieces[vIndex];
+      if (vPiece.wallIndex != pWall) {
+        continue;
+      }
+      final vFrom = vPiece.fromMm.toDouble();
+      final vTo = vPiece.toMm.toDouble();
+      for (final vAt in [vFrom, vTo]) {
+        pCanvas.drawLine(pAlong(vAt, 4 / pScale), pAlong(vAt, 16 / pScale), vTick);
+      }
+      if (vIndex == highlightPiece) {
+        pCanvas.drawLine(
+          pAlong(vFrom, 9 / pScale),
+          pAlong(vTo, 9 / pScale),
+          Paint()
+            ..color = highlightColor
+            ..strokeWidth = 6
+            ..strokeCap = StrokeCap.butt,
+        );
+        _paintNumber(pCanvas, pAlong((vFrom + vTo) / 2, 48 / pScale), '${vIndex + 1}', true);
+      }
+      final vAngle = Paint()..color = colors.tape;
+      if (vPiece.angleAtStart) {
+        pCanvas.drawCircle(pAlong(vFrom, 10 / pScale), 4, vAngle);
+      }
+      if (vPiece.angleAtEnd) {
+        pCanvas.drawCircle(pAlong(vTo, 10 / pScale), 4, vAngle);
+      }
     }
   }
 
@@ -622,6 +698,8 @@ class _RoomPlanPainter extends CustomPainter {
   bool shouldRepaint(_RoomPlanPainter pOld) =>
       pOld.room != room ||
       pOld.highlightWall != highlightWall ||
+      pOld.pieces != pieces ||
+      pOld.highlightPiece != highlightPiece ||
       pOld.markers != markers ||
       pOld.colors != colors ||
       pOld.compact != compact ||

@@ -2,6 +2,7 @@ import 'package:atelier/logic/room.dart';
 import 'package:atelier/logic/units.dart';
 import 'package:atelier/ui/baseboard_view.dart';
 import 'package:atelier/ui/plan_unit.dart';
+import 'package:atelier/ui/room_plan.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,7 +24,7 @@ void main() {
     expect(find.text('8 morceaux, 14 m de plinthe'), findsOneWidget);
     expect(find.text('2 cartouches de colle'), findsOneWidget);
 
-    await scrollToFirst(pTester, find.text('Mur 1 · 200 cm'));
+    await scrollToFirst(pTester, find.text('1. Mur 1 · 200 cm'));
     expect(
       find.text(
         'Début : onglet 45°, pointe longue contre le mur · Fin : biseau 45° pour joindre au '
@@ -97,10 +98,62 @@ void main() {
       ),
     );
 
-    await scrollToFirst(pTester, find.text('Mur 1 · 2000 mm'));
+    await scrollToFirst(pTester, find.text('1. Mur 1 · 2000 mm'));
 
-    // Le mur de 4 m est coupé en deux morceaux de 2 m : deux lignes portent ce titre
-    expect(find.text('Mur 1 · 2000 mm'), findsWidgets);
-    expect(find.text('Mur 1 · 200 cm'), findsNothing);
+    // Le mur de 4 m est coupé en deux morceaux de 2 m, numérotés 1 et 2
+    expect(find.text('1. Mur 1 · 2000 mm'), findsOneWidget);
+    expect(find.text('2. Mur 1 · 2000 mm'), findsOneWidget);
+    expect(find.text('1. Mur 1 · 200 cm'), findsNothing);
+  });
+
+  testWidgets('jonctions droites : plus de biseau entre deux morceaux d\'un même mur', (
+    pTester,
+  ) async {
+    var vRoom = rectangleRoom();
+    await pTester.pumpWidget(
+      StatefulBuilder(
+        builder: (pContext, pSetState) => localized(
+          BaseboardView(room: vRoom, onChanged: (pRoom) => pSetState(() => vRoom = pRoom)),
+        ),
+      ),
+    );
+
+    await pTester.scrollUntilVisible(
+      find.byKey(const ValueKey('straight-joints')),
+      200,
+      scrollable: verticalList(),
+    );
+    await pTester.tap(find.byKey(const ValueKey('straight-joints')));
+    await pTester.pump();
+
+    expect(vRoom.baseboard.straightJoints, isTrue);
+    await scrollToFirst(pTester, find.text('1. Mur 1 · 200 cm'));
+    expect(find.textContaining('biseau 45°'), findsNothing);
+  });
+
+  testWidgets('le plan reçoit les morceaux et surligne celui qu\'on coche', (pTester) async {
+    var vRoom = rectangleRoom();
+    await pTester.pumpWidget(
+      StatefulBuilder(
+        builder: (pContext, pSetState) => localized(
+          BaseboardView(room: vRoom, onChanged: (pRoom) => pSetState(() => vRoom = pRoom)),
+        ),
+      ),
+    );
+
+    RoomPlan plan() => pTester.widget<RoomPlan>(find.byType(RoomPlan, skipOffstage: false));
+    await pTester.scrollUntilVisible(find.byType(RoomPlan), 300, scrollable: verticalList());
+
+    expect(plan().pieces, hasLength(8));
+    expect(plan().pieces[1].fromMm, 2000);
+    expect(plan().pieces[1].angleAtStart, isTrue);
+    expect(plan().highlightPiece, 0);
+
+    await scrollToFirst(pTester, find.text('3. Mur 2 · 150 cm'));
+    await pTester.tap(find.text('3. Mur 2 · 150 cm'));
+    await pTester.pump();
+
+    expect(plan().highlightPiece, 2);
+    expect(plan().highlightWall, 1);
   });
 }

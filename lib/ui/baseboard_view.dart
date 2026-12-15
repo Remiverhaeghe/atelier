@@ -52,7 +52,7 @@ class BaseboardView extends StatefulWidget {
 }
 
 class _BaseboardViewState extends State<BaseboardView> {
-  /// Mur du morceau touché, surligné sur le plan.
+  /// Morceau touché, surligné et numéroté sur le plan.
   int? _highlight;
 
   Room get _room => widget.room;
@@ -82,6 +82,14 @@ class _BaseboardViewState extends State<BaseboardView> {
     final vBars = planBaseboardBars(vPieces, vSettings);
     final vTotal = vPieces.fold<int>(0, (pSum, pPiece) => pSum + pPiece.lengthMm);
     final vDone = _room.cutPieces.where((pIndex) => pIndex < vPieces.length).length;
+    // Le morceau touché, ou à défaut le prochain à couper, se repère sur le plan
+    final vNext = [
+      for (var vIndex = 0; vIndex < vPieces.length; vIndex++)
+        if (!_room.cutPieces.contains(vIndex)) vIndex,
+    ];
+    final vShown = _highlight != null && _highlight! < vPieces.length
+        ? _highlight
+        : (vNext.isEmpty ? null : vNext.first);
 
     return ListView(
       padding: const EdgeInsets.only(bottom: 96),
@@ -118,7 +126,7 @@ class _BaseboardViewState extends State<BaseboardView> {
           bars: vBars,
           done: _room.cutPieces,
           onCut: (pIndex) {
-            setState(() => _highlight = vPieces[pIndex].wallNumber - 1);
+            setState(() => _highlight = pIndex);
             _toggle(pIndex, true);
           },
         ),
@@ -146,6 +154,14 @@ class _BaseboardViewState extends State<BaseboardView> {
                 initial: '${vSettings.thicknessMm}',
                 parse: parseWhole,
                 onValue: (pValue) => _update(vSettings.copyWith(thicknessMm: pValue)),
+              ),
+              SwitchListTile(
+                key: const ValueKey('straight-joints'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(vText.straightJoints),
+                subtitle: Text(vText.straightJointsHelp),
+                value: vSettings.straightJoints,
+                onChanged: (pOn) => _update(vSettings.copyWith(straightJoints: pOn)),
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
@@ -200,23 +216,42 @@ class _BaseboardViewState extends State<BaseboardView> {
           ),
         Padding(
           padding: const EdgeInsets.all(16),
-          child: RoomPlan(room: _room, highlightWall: _highlight),
+          child: RoomPlan(
+            room: _room,
+            highlightWall: vShown == null ? null : vPieces[vShown].wallNumber - 1,
+            pieces: [
+              for (final vPiece in vPieces)
+                PlanPiece(
+                  wallIndex: vPiece.wallNumber - 1,
+                  fromMm: vPiece.startMm,
+                  toMm: vPiece.startMm + vPiece.lengthMm,
+                  angleAtStart: vPiece.startCut.kind != EndCutKind.square,
+                  angleAtEnd: vPiece.endCut.kind != EndCutKind.square,
+                ),
+            ],
+            highlightPiece: vShown,
+          ),
         ),
         ListTile(
           title: Text(vText.cutProgress(vDone, vPieces.length)),
-          subtitle: Text('${vText.baseboardHelp}\n${vText.cutDiagramHelp}'),
+          subtitle: Text(
+            '${vText.baseboardHelp}\n${vText.planPiecesHelp}\n${vText.cutDiagramHelp}',
+          ),
         ),
         for (var vIndex = 0; vIndex < vPieces.length; vIndex++)
           CheckboxListTile(
             value: _room.cutPieces.contains(vIndex),
             onChanged: (pValue) {
-              setState(() => _highlight = vPieces[vIndex].wallNumber - 1);
+              setState(() => _highlight = vIndex);
               _toggle(vIndex, pValue ?? false);
             },
             title: Text(
-              vText.pieceTitle(
-                vPieces[vIndex].wallNumber,
-                lengthText(vText, vPieces[vIndex].lengthMm, vUnit),
+              vText.pieceNumbered(
+                vIndex + 1,
+                vText.pieceTitle(
+                  vPieces[vIndex].wallNumber,
+                  lengthText(vText, vPieces[vIndex].lengthMm, vUnit),
+                ),
               ),
             ),
             subtitle: Column(
