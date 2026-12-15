@@ -4,6 +4,7 @@ library;
 import 'bar_cutting.dart';
 import 'paint.dart';
 import 'baseboard.dart';
+import 'baseboard_bars.dart';
 import 'parquet.dart';
 import 'room.dart';
 import 'touch_up.dart';
@@ -117,6 +118,10 @@ List<ShoppingLine> shoppingList(Worksite pWorksite) {
     roomQuantities(vRoom, pWorksite.prices).forEach((pItem, pQuantity) {
       vTotals[pItem] = (vTotals[pItem] ?? 0) + pQuantity;
     });
+  }
+  // Les chutes d'une pièce servent à une autre : on compte les barres du chantier entier
+  if (pWorksite.shareBaseboardOffcuts && vTotals.containsKey(ShoppingItem.baseboardBars)) {
+    vTotals[ShoppingItem.baseboardBars] = worksiteBaseboardBars(pWorksite).shared;
   }
   final rLines = <ShoppingLine>[];
   for (final vItem in ShoppingItem.values) {

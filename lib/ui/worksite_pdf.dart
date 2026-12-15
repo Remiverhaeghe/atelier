@@ -6,6 +6,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../l10n/gen/app_localizations.dart';
 import '../logic/baseboard.dart';
+import '../logic/baseboard_bars.dart';
 import '../logic/geometry.dart';
 import '../logic/laying_plan.dart';
 import '../logic/parquet.dart';
@@ -45,6 +46,7 @@ List<pw.Widget> _roomSection(AppLocalizations pText, Room pRoom) {
   final vEstimate = estimateParquet(pRoom, pRoom.parquet);
   final vPlan = planLaying(pRoom, pRoom.parquet);
   final vPieces = baseboardPieces(pRoom, pRoom.baseboard);
+  final vBars = planBaseboardBars(vPieces, pRoom.baseboard);
   final rWidgets = <pw.Widget>[
     pw.Header(level: 1, text: pText.pdfRoom(pRoom.name)),
     if (pRoom.walls.isNotEmpty) _plan(pRoom),
@@ -64,11 +66,13 @@ List<pw.Widget> _roomSection(AppLocalizations pText, Room pRoom) {
               '${vRow.runs.map((pRun) => pRun.pieces.map(formatCentimetres).join(' + ')).join(' / ')} cm',
         ),
     pw.Header(level: 2, text: pText.pdfBaseboard),
-    for (final vPiece in vPieces)
+    // Même numéro que dans l'appli et sur le plan de l'onglet Plinthes
+    for (final (vIndex, vPiece) in vPieces.indexed)
       pw.Bullet(
         text:
-            '${pText.pieceTitle(vPiece.wallNumber, lengthText(pText, vPiece.lengthMm, FieldUnit.cm))} : '
-            '${pText.pieceCuts(cutLabel(pText, vPiece.startCut), cutLabel(pText, vPiece.endCut))}',
+            '${pText.pieceNumbered(vIndex + 1, pText.pieceTitle(vPiece.wallNumber, lengthText(pText, vPiece.lengthMm, FieldUnit.cm)))} : '
+            '${pText.pieceCuts(cutLabel(pText, vPiece.startCut), cutLabel(pText, vPiece.endCut))}'
+            '${vBars.barOf(vIndex) == null ? '' : ' · ${pText.pieceInBar(vBars.barOf(vIndex)!)}'}',
       ),
   ];
 

@@ -4,9 +4,11 @@ import 'package:share_plus/share_plus.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../logic/aisles.dart';
+import '../logic/baseboard_bars.dart';
 import '../logic/inventory.dart';
 import '../logic/room_shopping.dart';
 import '../logic/shopping.dart';
+import '../logic/worksite.dart';
 import '../state/worksites_controller.dart';
 import 'budget_schedule_card.dart';
 import 'estimate_pdf.dart';
@@ -129,6 +131,7 @@ class ShoppingScreen extends StatelessWidget {
                           BigFigure(vText.budgetTotal(formatEuros(budgetTotal(vLines)))),
                           if (budgetIncomplete(vLines)) Text(vText.budgetIncomplete),
                           EstimateNote(vText.estimateFromPrices),
+                          _SharedOffcuts(worksite: vWorksite, controller: controller),
                         ],
                       ),
                     ),
@@ -237,6 +240,34 @@ class ShoppingScreen extends StatelessWidget {
                 ),
         );
       },
+    );
+  }
+}
+
+/// Plinthes de plusieurs pièces : partager les chutes réduit le nombre de barres à acheter. Le
+/// réglage n'apparaît que quand il y gagne au moins une barre, ou quand il est déjà actif.
+class _SharedOffcuts extends StatelessWidget {
+  const _SharedOffcuts({required this.worksite, required this.controller});
+
+  final Worksite worksite;
+  final WorksitesController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final vText = AppLocalizations.of(context);
+    final vBars = worksiteBaseboardBars(worksite);
+    if (vBars.shared >= vBars.separate && !worksite.shareBaseboardOffcuts) {
+      return const SizedBox.shrink();
+    }
+
+    return SwitchListTile(
+      key: const Key('share-offcuts'),
+      contentPadding: EdgeInsets.zero,
+      secondary: const Icon(Icons.recycling),
+      title: Text(vText.shareOffcuts),
+      subtitle: Text(vText.shareOffcutsHelp(vBars.shared, vBars.separate)),
+      value: worksite.shareBaseboardOffcuts,
+      onChanged: (pOn) => controller.updateWorksite(worksite.copyWith(shareBaseboardOffcuts: pOn)),
     );
   }
 }

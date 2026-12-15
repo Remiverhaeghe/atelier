@@ -21,6 +21,7 @@ class Worksite {
     this.rooms = const [],
     this.prices = const {},
     this.showGuidance = true,
+    this.shareBaseboardOffcuts = false,
     this.goal,
     this.goalsReached = 0,
     this.ownedTools = const [],
@@ -54,6 +55,10 @@ class Worksite {
 
   /// Onglet Guide affiché ; masquable pour qui ne veut que les calculs.
   final bool showGuidance;
+
+  /// Les plinthes de toutes les pièces sont coupées dans les mêmes barres : la chute d'une pièce
+  /// sert à une autre, et la liste de courses compte moins de barres.
+  final bool shareBaseboardOffcuts;
 
   /// Objectif du jour en cours, ou le dernier fixé.
   final DailyGoal? goal;
@@ -125,6 +130,7 @@ class Worksite {
     List<Room>? rooms,
     Map<String, double>? prices,
     bool? showGuidance,
+    bool? shareBaseboardOffcuts,
     DailyGoal? goal,
     int? goalsReached,
     List<String>? ownedTools,
@@ -154,6 +160,7 @@ class Worksite {
     rooms: rooms ?? this.rooms,
     prices: prices ?? this.prices,
     showGuidance: showGuidance ?? this.showGuidance,
+    shareBaseboardOffcuts: shareBaseboardOffcuts ?? this.shareBaseboardOffcuts,
     goal: goal ?? this.goal,
     goalsReached: goalsReached ?? this.goalsReached,
     ownedTools: ownedTools ?? this.ownedTools,
@@ -184,6 +191,7 @@ class Worksite {
     'rooms': [for (final vRoom in rooms) vRoom.toJson()],
     'prices': prices,
     'showGuidance': showGuidance,
+    if (shareBaseboardOffcuts) 'shareBaseboardOffcuts': true,
     if (goal != null) 'goal': goal!.toJson(),
     'goalsReached': goalsReached,
     if (ownedTools.isNotEmpty) 'ownedTools': ownedTools,
@@ -220,6 +228,7 @@ class Worksite {
         vEntry.key: (vEntry.value! as num).toDouble(),
     },
     showGuidance: (pJson['showGuidance'] as bool?) ?? true,
+    shareBaseboardOffcuts: (pJson['shareBaseboardOffcuts'] as bool?) ?? false,
     goal: pJson['goal'] == null ? null : DailyGoal.fromJson(pJson['goal']! as Map<String, Object?>),
     goalsReached: (pJson['goalsReached'] as int?) ?? 0,
     ownedTools: [
