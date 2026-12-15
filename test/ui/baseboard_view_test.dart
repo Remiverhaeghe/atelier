@@ -123,9 +123,7 @@ void main() {
       200,
       scrollable: verticalList(),
     );
-    pTester
-        .widget<SwitchListTile>(find.byKey(const ValueKey('straight-joints')))
-        .onChanged!(true);
+    pTester.widget<SwitchListTile>(find.byKey(const ValueKey('straight-joints'))).onChanged!(true);
     await pTester.pump();
 
     expect(vRoom.baseboard.straightJoints, isTrue);
