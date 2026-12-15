@@ -33,10 +33,7 @@ void main() {
     });
 
     test('moins de barres : barres entières puis le reste, à la suite', () {
-      final vPieces = baseboardPieces(
-        rectangleRoom(),
-        const BaseboardSettings(fewestBars: true),
-      );
+      final vPieces = baseboardPieces(rectangleRoom(), const BaseboardSettings(fewestBars: true));
 
       expect(vPieces[0].startMm, 0);
       expect(vPieces[1].startMm, vPieces[0].lengthMm);
@@ -53,10 +50,7 @@ void main() {
       expect(vPieces.first.endCut.kind, EndCutKind.square);
       expect(vPieces[1].startCut.kind, EndCutKind.square);
       expect(vPieces[1].endCut.kind, EndCutKind.insideMiter);
-      expect(
-        vPieces.every((pPiece) => pPiece.startCut.kind != EndCutKind.scarf),
-        isTrue,
-      );
+      expect(vPieces.every((pPiece) => pPiece.startCut.kind != EndCutKind.scarf), isTrue);
     });
 
     test('avec moins de barres, la barre entière n\'a plus de débord de biseau', () {

@@ -286,12 +286,7 @@ List<BaseboardPiece> _splitToBars(int pWallNumber, _Segment pSegment, BaseboardS
 
 const _scarf = EndCut(EndCutKind.scarf, 45);
 
-List<BaseboardPiece> _equalPieces(
-  int pWallNumber,
-  _Segment pSegment,
-  int pCount,
-  EndCut pJoint,
-) {
+List<BaseboardPiece> _equalPieces(int pWallNumber, _Segment pSegment, int pCount, EndCut pJoint) {
   final vBase = pSegment.lengthMm ~/ pCount;
   final vExtra = pSegment.lengthMm - vBase * pCount;
   final rPieces = [
