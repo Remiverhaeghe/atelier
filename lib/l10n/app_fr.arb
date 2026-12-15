@@ -708,6 +708,7 @@
       }
     }
   },
+  "planPiecesHelp": "Sur le plan, le morceau choisi est surligné avec son numéro ; un trait marque chaque jonction et une pastille jaune chaque bout coupé en angle.",
   "cutDiagramHelp": "Chaque schéma montre la plinthe vue de dessus, posée debout sur la scie à onglet : la lame suit le trait jaune, ce qui dépasse part en chute.",
   "measureAngle": "Mesurer l'angle",
   "measureAngleHelp": "Fais un repère sur chaque mur à 50 cm du coin, au ras du sol, puis mesure l'écart entre les deux repères.",
@@ -1114,6 +1115,8 @@
   },
   "baseboardHelp": "Longueurs mesurées au dos de la plinthe, côté mur. Coche chaque morceau une fois coupé.",
   "pieceTitle": "Mur {wall} · {length}",
+  "pieceNumbered": "{number}. {title}",
+  "@pieceNumbered": {"placeholders": {"number": {"type": "int"}, "title": {"type": "String"}}},
   "@pieceTitle": {
     "placeholders": {
       "wall": {
@@ -1183,6 +1186,8 @@
   "barsTitle": "Découpe des barres",
   "barsDiagramLabel": "Les barres de plinthe à l'échelle, avec leurs morceaux et leur chute",
   "baseboardThickness": "Épaisseur de la plinthe (mm)",
+  "straightJoints": "Jonctions droites",
+  "straightJointsHelp": "Deux morceaux d'un même mur se joignent par une coupe droite : seuls les coins de la pièce demandent une coupe d'angle.",
   "fewestBars": "Moins de barres",
   "fewestBarsHelp": "Un mur plus long qu'une barre est coupé en barres entières et un reste, au lieu de morceaux égaux : moins de barres à acheter, mais un joint à une longueur de barre du coin.",
   "room3dTitle": "La pièce en 3D",

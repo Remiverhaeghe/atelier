@@ -66,6 +66,7 @@ class BaseboardSettings {
     this.fixingSpacingMm = 400,
     this.thicknessMm = 15,
     this.fewestBars = false,
+    this.straightJoints = false,
   });
 
   final int barLengthMm;
@@ -88,6 +89,13 @@ class BaseboardSettings {
   /// Moins de barres, mais un joint à une longueur de barre du coin.
   final bool fewestBars;
 
+  /// Deux morceaux d'un même mur se joignent par une coupe droite au lieu d'un biseau à 45° :
+  /// seuls les coins de la pièce demandent alors une coupe d'angle.
+  final bool straightJoints;
+
+  /// Coupe d'une jonction entre deux morceaux d'un même mur.
+  EndCut get jointCut => straightJoints ? EndCut.square : _scarf;
+
   BaseboardSettings copyWith({
     int? barLengthMm,
     int? kerfMm,
@@ -96,6 +104,7 @@ class BaseboardSettings {
     int? fixingSpacingMm,
     int? thicknessMm,
     bool? fewestBars,
+    bool? straightJoints,
   }) => BaseboardSettings(
     barLengthMm: barLengthMm ?? this.barLengthMm,
     kerfMm: kerfMm ?? this.kerfMm,
@@ -104,6 +113,7 @@ class BaseboardSettings {
     fixingSpacingMm: fixingSpacingMm ?? this.fixingSpacingMm,
     thicknessMm: thicknessMm ?? this.thicknessMm,
     fewestBars: fewestBars ?? this.fewestBars,
+    straightJoints: straightJoints ?? this.straightJoints,
   );
 
   Map<String, Object?> toJson() => {
@@ -114,6 +124,7 @@ class BaseboardSettings {
     'fixingSpacingMm': fixingSpacingMm,
     'thicknessMm': thicknessMm,
     'fewestBars': fewestBars,
+    'straightJoints': straightJoints,
   };
 
   static BaseboardSettings fromJson(Map<String, Object?> pJson) {
@@ -129,6 +140,7 @@ class BaseboardSettings {
       fixingSpacingMm: (pJson['fixingSpacingMm'] as int?) ?? vBase.fixingSpacingMm,
       thicknessMm: (pJson['thicknessMm'] as int?) ?? vBase.thicknessMm,
       fewestBars: (pJson['fewestBars'] as bool?) ?? vBase.fewestBars,
+      straightJoints: (pJson['straightJoints'] as bool?) ?? vBase.straightJoints,
     );
 
     return rSettings;
@@ -142,10 +154,18 @@ class BaseboardPiece {
     required this.lengthMm,
     required this.startCut,
     required this.endCut,
+    this.startMm = 0,
   });
 
   final int wallNumber;
   final int lengthMm;
+
+  /// Où commence le morceau, en millimètres depuis le début de son mur : de quoi le retrouver
+  /// sur le plan.
+  final int startMm;
+
+  /// Vrai quand un des deux bouts demande une coupe d'angle (coin ou biseau de jonction).
+  bool get hasAngle => startCut.kind != EndCutKind.square || endCut.kind != EndCutKind.square;
   final EndCut startCut;
   final EndCut endCut;
 
@@ -208,9 +228,12 @@ List<BaseboardPiece> baseboardPieces(Room pRoom, BaseboardSettings pSettings) {
 }
 
 class _Segment {
-  const _Segment(this.lengthMm, this.startCut, this.endCut);
+  const _Segment(this.lengthMm, this.startCut, this.endCut, [this.startMm = 0]);
 
   final int lengthMm;
+
+  /// Début du segment sur le mur, après les ouvertures qui le précèdent.
+  final int startMm;
   final EndCut startCut;
   final EndCut endCut;
 }
@@ -224,13 +247,13 @@ List<_Segment> _segments(Wall pWall, EndCut pStartCut, EndCut pEndCut) {
   var vCut = pStartCut;
   for (final vOpening in vOpenings) {
     if (vOpening.offsetMm > vPosition) {
-      rSegments.add(_Segment(vOpening.offsetMm - vPosition, vCut, EndCut.square));
+      rSegments.add(_Segment(vOpening.offsetMm - vPosition, vCut, EndCut.square, vPosition));
     }
     vPosition = vOpening.offsetMm + vOpening.widthMm;
     vCut = EndCut.square;
   }
   if (pWall.lengthMm > vPosition) {
-    rSegments.add(_Segment(pWall.lengthMm - vPosition, vCut, pEndCut));
+    rSegments.add(_Segment(pWall.lengthMm - vPosition, vCut, pEndCut, vPosition));
   }
 
   return rSegments;
@@ -241,7 +264,7 @@ List<_Segment> _segments(Wall pWall, EndCut pStartCut, EndCut pEndCut) {
 List<BaseboardPiece> _splitToBars(int pWallNumber, _Segment pSegment, BaseboardSettings pSettings) {
   final vBar = pSettings.barLengthMm;
   if (vBar <= 0) {
-    return _equalPieces(pWallNumber, pSegment, 1);
+    return _equalPieces(pWallNumber, pSegment, 1, pSettings.jointCut);
   }
   if (pSettings.fewestBars) {
     final vFewest = _fewestPieces(pWallNumber, pSegment, pSettings);
@@ -250,12 +273,12 @@ List<BaseboardPiece> _splitToBars(int pWallNumber, _Segment pSegment, BaseboardS
     }
   }
   var vCount = (pSegment.lengthMm + vBar - 1) ~/ vBar;
-  var rPieces = _equalPieces(pWallNumber, pSegment, vCount);
+  var rPieces = _equalPieces(pWallNumber, pSegment, vCount, pSettings.jointCut);
   // Un morceau plus long qu'une barre avec son débord d'onglet : un morceau de plus
   while (vCount < pSegment.lengthMm &&
       rPieces.any((pPiece) => pPiece.stockMm(pSettings.thicknessMm) > vBar)) {
     vCount++;
-    rPieces = _equalPieces(pWallNumber, pSegment, vCount);
+    rPieces = _equalPieces(pWallNumber, pSegment, vCount, pSettings.jointCut);
   }
 
   return rPieces;
@@ -263,7 +286,7 @@ List<BaseboardPiece> _splitToBars(int pWallNumber, _Segment pSegment, BaseboardS
 
 const _scarf = EndCut(EndCutKind.scarf, 45);
 
-List<BaseboardPiece> _equalPieces(int pWallNumber, _Segment pSegment, int pCount) {
+List<BaseboardPiece> _equalPieces(int pWallNumber, _Segment pSegment, int pCount, EndCut pJoint) {
   final vBase = pSegment.lengthMm ~/ pCount;
   final vExtra = pSegment.lengthMm - vBase * pCount;
   final rPieces = [
@@ -272,8 +295,9 @@ List<BaseboardPiece> _equalPieces(int pWallNumber, _Segment pSegment, int pCount
         wallNumber: pWallNumber,
         // Les millimètres qui restent vont au premier morceau.
         lengthMm: vBase + (vIndex == 0 ? vExtra : 0),
-        startCut: vIndex == 0 ? pSegment.startCut : _scarf,
-        endCut: vIndex == pCount - 1 ? pSegment.endCut : _scarf,
+        startCut: vIndex == 0 ? pSegment.startCut : pJoint,
+        endCut: vIndex == pCount - 1 ? pSegment.endCut : pJoint,
+        startMm: pSegment.startMm + (vIndex == 0 ? 0 : vExtra + vBase * vIndex),
       ),
   ];
 
@@ -289,9 +313,11 @@ List<BaseboardPiece>? _fewestPieces(
 ) {
   final vBar = pSettings.barLengthMm;
   final vThickness = pSettings.thicknessMm;
+  final vJoint = pSettings.jointCut;
   final rPieces = <BaseboardPiece>[];
   var vLeft = pSegment.lengthMm;
   var vStart = pSegment.startCut;
+  var vAt = pSegment.startMm;
 
   while (true) {
     final vLast = BaseboardPiece(
@@ -299,23 +325,31 @@ List<BaseboardPiece>? _fewestPieces(
       lengthMm: vLeft,
       startCut: vStart,
       endCut: pSegment.endCut,
+      startMm: vAt,
     );
     if (vLast.stockMm(vThickness) <= vBar) {
       rPieces.add(vLast);
 
       return vLeft >= reusableOffcutMm || rPieces.length == 1 ? rPieces : null;
     }
-    // Pièce pleine : le débord de son début et de son biseau de jonction est pris sur la barre
+    // Pièce pleine : le débord de son début et de sa jonction est pris sur la barre
     final vFull =
-        vBar - _faceOverhang(vStart, false, vThickness) - _faceOverhang(_scarf, true, vThickness);
+        vBar - _faceOverhang(vStart, false, vThickness) - _faceOverhang(vJoint, true, vThickness);
     if (vFull <= 0 || vFull >= vLeft) {
       return null;
     }
     rPieces.add(
-      BaseboardPiece(wallNumber: pWallNumber, lengthMm: vFull, startCut: vStart, endCut: _scarf),
+      BaseboardPiece(
+        wallNumber: pWallNumber,
+        lengthMm: vFull,
+        startCut: vStart,
+        endCut: vJoint,
+        startMm: vAt,
+      ),
     );
     vLeft -= vFull;
-    vStart = _scarf;
+    vAt += vFull;
+    vStart = vJoint;
   }
 }
 
