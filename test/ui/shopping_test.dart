@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:atelier/l10n/gen/app_localizations.dart';
 import 'package:atelier/l10n/gen/app_localizations_fr.dart';
+import 'package:atelier/logic/room.dart';
 import 'package:atelier/logic/worksite.dart';
 import 'package:atelier/state/worksites_controller.dart';
 import 'package:atelier/ui/shopping_screen.dart';
@@ -146,5 +147,36 @@ void main() {
 
     final vExpense = vStorage.saved.single.expenses.single;
     expect((vExpense.label, vExpense.amount, vExpense.date), ('BRICO DÉMO', 24.90, '2026-11-14'));
+  });
+
+  testWidgets('partager les chutes de plinthes entre pièces réduit les barres', (pTester) async {
+    tallScreen(pTester);
+    final vStorage = MemoryStorage()
+      ..saved = [
+        const Worksite(
+          id: 'deux',
+          name: 'Deux pièces',
+          rooms: [
+            Room(id: 'a', name: 'A', walls: [Wall(lengthMm: 1100)], closed: false),
+            Room(id: 'b', name: 'B', walls: [Wall(lengthMm: 1100)], closed: false),
+          ],
+        ),
+      ];
+    final vController = WorksitesController(vStorage);
+    await vController.load();
+    await pTester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: ShoppingScreen(controller: vController, worksiteId: 'deux'),
+      ),
+    );
+
+    expect(find.text('1 barres pour tout le chantier au lieu de 2 pièce par pièce'), findsOneWidget);
+
+    pTester.widget<SwitchListTile>(find.byKey(const Key('share-offcuts'))).onChanged!(true);
+    await pTester.pump();
+
+    expect(vStorage.saved.single.shareBaseboardOffcuts, isTrue);
   });
 }

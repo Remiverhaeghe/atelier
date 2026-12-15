@@ -1276,6 +1276,9 @@
       }
     }
   },
+  "shareOffcuts": "Partager les chutes de plinthes entre pièces",
+  "shareOffcutsHelp": "{shared} barres pour tout le chantier au lieu de {separate} pièce par pièce",
+  "@shareOffcutsHelp": {"placeholders": {"shared": {"type": "int"}, "separate": {"type": "int"}}},
   "budgetIncomplete": "Des prix manquent : le total est incomplet.",
   "roomCost": "Coût : {cost} €",
   "@roomCost": {

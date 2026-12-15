@@ -4,6 +4,7 @@ library;
 import 'bar_cutting.dart';
 import 'baseboard.dart';
 import 'room.dart';
+import 'worksite.dart';
 
 /// Barres à acheter pour [pPieces], onglets et trait de scie compris.
 BarPlan planBaseboardBars(List<BaseboardPiece> pPieces, BaseboardSettings pSettings) => planBars(
@@ -63,4 +64,29 @@ NextBaseboardCut? nextBaseboardCut(Room pRoom) {
     leftInBar: vLeft,
     offcutMm: vBar == null ? 0 : vBars.bars[vBar - 1].offcutMm(vBars.kerfMm),
   );
+}
+
+/// Barres de plinthes du chantier, pièce par pièce ou en partageant les chutes entre pièces. Les
+/// pièces qui ont la même barre (longueur, trait de scie, épaisseur) sont coupées ensemble ; les
+/// autres gardent leurs barres.
+({int separate, int shared}) worksiteBaseboardBars(Worksite pWorksite) {
+  var vSeparate = 0;
+  final vGroups = <(int, int, int), List<BaseboardPiece>>{};
+  final vSettings = <(int, int, int), BaseboardSettings>{};
+  for (final vRoom in pWorksite.rooms) {
+    final vPieces = baseboardPieces(vRoom, vRoom.baseboard);
+    if (vPieces.isEmpty) {
+      continue;
+    }
+    vSeparate += planBaseboardBars(vPieces, vRoom.baseboard).bars.length;
+    final vKey = (vRoom.baseboard.barLengthMm, vRoom.baseboard.kerfMm, vRoom.baseboard.thicknessMm);
+    vGroups.putIfAbsent(vKey, () => []).addAll(vPieces);
+    vSettings[vKey] = vRoom.baseboard;
+  }
+  var vShared = 0;
+  for (final vEntry in vGroups.entries) {
+    vShared += planBaseboardBars(vEntry.value, vSettings[vEntry.key]!).bars.length;
+  }
+
+  return (separate: vSeparate, shared: vShared);
 }
