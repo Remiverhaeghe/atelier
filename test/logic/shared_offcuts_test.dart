@@ -56,7 +56,13 @@ void main() {
     const vOn = Worksite(id: 'w', name: 'W', shareBaseboardOffcuts: true);
 
     expect(Worksite.fromJson(vOn.toJson()).shareBaseboardOffcuts, isTrue);
-    expect(Worksite.fromJson(const Worksite(id: 'w', name: 'W').toJson()).shareBaseboardOffcuts, isFalse);
-    expect(const Worksite(id: 'w', name: 'W').toJson().containsKey('shareBaseboardOffcuts'), isFalse);
+    expect(
+      Worksite.fromJson(const Worksite(id: 'w', name: 'W').toJson()).shareBaseboardOffcuts,
+      isFalse,
+    );
+    expect(
+      const Worksite(id: 'w', name: 'W').toJson().containsKey('shareBaseboardOffcuts'),
+      isFalse,
+    );
   });
 }

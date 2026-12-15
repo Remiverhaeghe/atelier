@@ -172,7 +172,10 @@ void main() {
       ),
     );
 
-    expect(find.text('1 barres pour tout le chantier au lieu de 2 pièce par pièce'), findsOneWidget);
+    expect(
+      find.text('1 barres pour tout le chantier au lieu de 2 pièce par pièce'),
+      findsOneWidget,
+    );
 
     pTester.widget<SwitchListTile>(find.byKey(const Key('share-offcuts'))).onChanged!(true);
     await pTester.pump();

@@ -267,8 +267,7 @@ class _SharedOffcuts extends StatelessWidget {
       title: Text(vText.shareOffcuts),
       subtitle: Text(vText.shareOffcutsHelp(vBars.shared, vBars.separate)),
       value: worksite.shareBaseboardOffcuts,
-      onChanged: (pOn) =>
-          controller.updateWorksite(worksite.copyWith(shareBaseboardOffcuts: pOn)),
+      onChanged: (pOn) => controller.updateWorksite(worksite.copyWith(shareBaseboardOffcuts: pOn)),
     );
   }
 }
