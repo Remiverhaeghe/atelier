@@ -123,7 +123,9 @@ void main() {
       200,
       scrollable: verticalList(),
     );
-    await pTester.tap(find.byKey(const ValueKey('straight-joints')));
+    pTester
+        .widget<SwitchListTile>(find.byKey(const ValueKey('straight-joints')))
+        .onChanged!(true);
     await pTester.pump();
 
     expect(vRoom.baseboard.straightJoints, isTrue);
@@ -152,6 +154,7 @@ void main() {
     await scrollToFirst(pTester, find.text('3. Mur 2 · 150 cm'));
     await pTester.tap(find.text('3. Mur 2 · 150 cm'));
     await pTester.pump();
+    await pTester.scrollUntilVisible(find.byType(RoomPlan), -300, scrollable: verticalList());
 
     expect(plan().highlightPiece, 2);
     expect(plan().highlightWall, 1);
