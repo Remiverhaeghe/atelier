@@ -3,6 +3,7 @@
 ## Non publié
 
 ### Ajouté
+- Garanties : « Ajouter les garanties d'un fichier Jalon » relit le fichier d'échéances de Jalon et ajoute ses garanties au chantier, à la durée donnée, sans doubler une garantie déjà notée (même nom, même jour d'achat) ; les entretiens qui reviennent restent dans Jalon
 - Plinthes du chantier : « Partager les chutes de plinthes entre pièces » (Courses) coupe les plinthes de toutes les pièces dans les mêmes barres, la chute d'une pièce servant à une autre ; la liste de courses compte alors moins de barres (le réglage n'apparaît que s'il fait gagner une barre)
 - Fiche du chantier en PDF : morceaux de plinthe numérotés comme dans l'appli et sur le plan, avec leur barre
 - Plinthes : chaque morceau se repère sur le plan (surligné à sa place sur le mur, avec son numéro, repris dans la liste) ; un trait marque chaque jonction et une pastille jaune chaque bout coupé en angle

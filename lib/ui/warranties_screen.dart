@@ -6,6 +6,7 @@ import '../logic/units.dart';
 import '../logic/warranties.dart';
 import '../logic/warranty_exchange.dart';
 import '../state/worksites_controller.dart';
+import 'climate_screen.dart' show TextFilePicker, pickTextFile;
 import 'share_file.dart';
 import 'theme.dart';
 
@@ -25,6 +26,7 @@ class WarrantiesScreen extends StatelessWidget {
     required this.worksiteId,
     this.today,
     this.saveFile,
+    this.pickFile,
   });
 
   final WorksitesController controller;
@@ -35,6 +37,35 @@ class WarrantiesScreen extends StatelessWidget {
 
   /// Envoi du fichier pour Jalon, remplaçable en test.
   final Future<void> Function(String name, String content)? saveFile;
+
+  /// Choix du fichier d'échéances de Jalon, remplaçable en test.
+  final TextFilePicker? pickFile;
+
+  /// Ajoute les garanties d'un fichier de Jalon, sans doubler celles déjà notées.
+  Future<void> _importJalon(BuildContext pContext) async {
+    final vText = AppLocalizations.of(pContext);
+    final vMessenger = ScaffoldMessenger.of(pContext);
+    final vFile = await (pickFile ?? pickTextFile)();
+    final vCurrent = controller.worksite(worksiteId);
+    if (vFile == null || vCurrent == null) {
+      return;
+    }
+    // Un identifiant par garantie, distinct même pour des ajouts faits dans la même microseconde
+    final vBase = controller.newId();
+    var vNext = 0;
+    final vAdded = warrantiesFromJalon(vFile, vCurrent.warranties, () => '$vBase-${vNext++}');
+    if (vAdded == null) {
+      vMessenger.showSnackBar(SnackBar(content: Text(vText.warrantyImportInvalid)));
+
+      return;
+    }
+    if (vAdded.isNotEmpty) {
+      await controller.updateWorksite(
+        vCurrent.copyWith(warranties: [...vCurrent.warranties, ...vAdded]),
+      );
+    }
+    vMessenger.showSnackBar(SnackBar(content: Text(vText.warrantyImported(vAdded.length))));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +83,12 @@ class WarrantiesScreen extends StatelessWidget {
           appBar: AppBar(
             title: Text(vText.warrantyTitle),
             actions: [
+              IconButton(
+                key: const Key('warranty-import-jalon'),
+                tooltip: vText.warrantyImportJalon,
+                icon: const Icon(Icons.file_download_outlined),
+                onPressed: () => _importJalon(pContext),
+              ),
               IconButton(
                 key: const Key('warranty-share-jalon'),
                 tooltip: vText.warrantyShareJalon,
