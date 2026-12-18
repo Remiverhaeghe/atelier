@@ -66,7 +66,11 @@ List<Warranty>? warrantiesFromJalon(
     final vMonths = vItem['warrantyMonths'];
     final vBought = vItem['purchased'];
     final vDate = vBought is String ? DateTime.tryParse(vBought) : null;
-    if (vName is! String || vName.trim().isEmpty || vMonths is! int || vMonths <= 0 || vDate == null) {
+    if (vName is! String ||
+        vName.trim().isEmpty ||
+        vMonths is! int ||
+        vMonths <= 0 ||
+        vDate == null) {
       continue;
     }
     final vStart = _day(vDate);

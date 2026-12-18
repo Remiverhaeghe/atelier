@@ -5,19 +5,27 @@ import 'package:atelier/logic/warranty_exchange.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  String file(List<Object?> pItems, {String pSource = 'jalon'}) => jsonEncode({
-    'format': 'jalon-echeances',
-    'version': 1,
-    'source': pSource,
-    'items': pItems,
-  });
+  String file(List<Object?> pItems, {String pSource = 'jalon'}) =>
+      jsonEncode({'format': 'jalon-echeances', 'version': 1, 'source': pSource, 'items': pItems});
 
   test('les garanties de Jalon deviennent des garanties du chantier', () {
     var vNext = 0;
     final vAdded = warrantiesFromJalon(
       file([
-        {'id': 'jalon:1', 'family': 'warranty', 'name': 'Lave-linge', 'purchased': '2025-02-03', 'warrantyMonths': 24},
-        {'id': 'jalon:2', 'family': 'warranty', 'name': 'Chaudière', 'purchased': '2024-10-01', 'warrantyMonths': 24},
+        {
+          'id': 'jalon:1',
+          'family': 'warranty',
+          'name': 'Lave-linge',
+          'purchased': '2025-02-03',
+          'warrantyMonths': 24,
+        },
+        {
+          'id': 'jalon:2',
+          'family': 'warranty',
+          'name': 'Chaudière',
+          'purchased': '2024-10-01',
+          'warrantyMonths': 24,
+        },
         {'id': 'jalon:3', 'family': 'upkeep', 'name': 'Ramonage', 'everyMonths': 12},
         {'id': 'jalon:4', 'family': 'warranty', 'name': 'Sans date', 'warrantyMonths': 24},
         'rien',
