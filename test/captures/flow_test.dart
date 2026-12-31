@@ -20,10 +20,11 @@ void main() {
       pTester.platformDispatcher.localesTestValue = const [Locale('fr')];
       addTearDown(pTester.platformDispatcher.clearLocaleTestValue);
       addTearDown(pTester.platformDispatcher.clearLocalesTestValue);
-      addTearDown(capturesDone);
       await openApp(pTester);
 
       await crawlScreens(pTester, capture, pMaxDepth: 4);
+      // Remis avant le contrôle des variables de dessin, fait avant les addTearDown
+      capturesDone();
     },
   );
 }
