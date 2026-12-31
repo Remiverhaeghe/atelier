@@ -1,0 +1,170 @@
+[
+ {
+  "id": "001-mes-chantiers",
+  "title": "Mes chantiers",
+  "parent": "",
+  "kind": "tab"
+ },
+ {
+  "id": "002-maison-de-demonstration",
+  "title": "Maison de démonstration",
+  "parent": "001-mes-chantiers",
+  "kind": "page"
+ },
+ {
+  "id": "003-courses-et-budget",
+  "title": "Courses et budget",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "004-ajouter-une-depense",
+  "title": "Ajouter une dépense",
+  "parent": "003-courses-et-budget",
+  "kind": "modal"
+ },
+ {
+  "id": "005-plan-de-la-maison",
+  "title": "Plan de la maison",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "006-surface-habitable",
+  "title": "Surface habitable",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "007-carnet-de-la-maison",
+  "title": "Carnet de la maison",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "008-noter-des-travaux",
+  "title": "Noter des travaux",
+  "parent": "007-carnet-de-la-maison",
+  "kind": "modal"
+ },
+ {
+  "id": "009-journal-de-chantier",
+  "title": "Journal de chantier",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "010-journal-du-2026-12-31",
+  "title": "Journal du 2026-12-31",
+  "parent": "009-journal-de-chantier",
+  "kind": "modal"
+ },
+ {
+  "id": "011-releves-des-capteurs",
+  "title": "Relevés des capteurs",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "012-electricite-du-plan",
+  "title": "Électricité du plan",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "013-prises-et-eclairage-salon",
+  "title": "Prises et éclairage : Salon",
+  "parent": "012-electricite-du-plan",
+  "kind": "page"
+ },
+ {
+  "id": "014-prises-et-eclairage-chambre",
+  "title": "Prises et éclairage : Chambre",
+  "parent": "012-electricite-du-plan",
+  "kind": "page"
+ },
+ {
+  "id": "015-chauffage",
+  "title": "Chauffage",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "016-diagnostic-thermique",
+  "title": "Diagnostic thermique",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "017-humidite-avant-la-pose",
+  "title": "Humidité avant la pose",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "018-noter-un-releve",
+  "title": "Noter un relevé",
+  "parent": "017-humidite-avant-la-pose",
+  "kind": "modal"
+ },
+ {
+  "id": "019-temps-passe",
+  "title": "Temps passé",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "020-ajouter-du-temps",
+  "title": "Ajouter du temps",
+  "parent": "019-temps-passe",
+  "kind": "modal"
+ },
+ {
+  "id": "021-plexis-a-remplacer",
+  "title": "Plexis à remplacer",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "022-outils-pretes",
+  "title": "Outils prêtés",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "023-preter-un-outil",
+  "title": "Prêter un outil",
+  "parent": "022-outils-pretes",
+  "kind": "modal"
+ },
+ {
+  "id": "024-stock-de-l-atelier",
+  "title": "Stock de l'atelier",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "025-ajouter-un-article",
+  "title": "Ajouter un article",
+  "parent": "024-stock-de-l-atelier",
+  "kind": "modal"
+ },
+ {
+  "id": "026-visite-de-la-maison",
+  "title": "Visite de la maison",
+  "parent": "002-maison-de-demonstration",
+  "kind": "page"
+ },
+ {
+  "id": "027-supprimer-maison-de-demonstration",
+  "title": "Supprimer « Maison de démonstration » ?",
+  "parent": "026-visite-de-la-maison",
+  "kind": "modal"
+ },
+ {
+  "id": "028-nouveau-chantier",
+  "title": "Nouveau chantier",
+  "parent": "026-visite-de-la-maison",
+  "kind": "modal"
+ }
+]
