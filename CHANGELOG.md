@@ -3,6 +3,7 @@
 ## Non publié
 
 ### Ajouté
+- Captures : un parcours automatique de l'appli sur le chantier de démonstration photographie chaque écran atteint ; sur `main`, le plan des écrans est assemblé dans `docs/parcours.html`, et chaque PR publie ses captures sur une branche d'aperçu
 - Garanties : « Ajouter les garanties d'un fichier Jalon » relit le fichier d'échéances de Jalon et ajoute ses garanties au chantier, à la durée donnée, sans doubler une garantie déjà notée (même nom, même jour d'achat) ; les entretiens qui reviennent restent dans Jalon
 - Plinthes du chantier : « Partager les chutes de plinthes entre pièces » (Courses) coupe les plinthes de toutes les pièces dans les mêmes barres, la chute d'une pièce servant à une autre ; la liste de courses compte alors moins de barres (le réglage n'apparaît que s'il fait gagner une barre)
 - Fiche du chantier en PDF : morceaux de plinthe numérotés comme dans l'appli et sur le plan, avec leur barre
