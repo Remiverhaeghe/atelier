@@ -16,7 +16,7 @@ dependencies:
   path_provider: ^2.1.4
   # Fiche du chantier en PDF : plan, liste de courses et coupes
   pdf: ">=3.11.0 <4.0.0"
-  printing: ">=5.14.0 <6.0.0"
+  printing: ^6.0.0
   # Envoi de la liste de courses par message
   share_plus: ^13.3.1
   # Accéléromètre pour le niveau et l'inclinomètre, sans permission
