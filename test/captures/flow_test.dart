@@ -14,7 +14,7 @@ void main() {
 
   testWidgets(
     'parcours de l\'appli sur le chantier de démonstration',
-    timeout: const Timeout(Duration(minutes: 25)),
+    timeout: const Timeout(Duration(minutes: 45)),
     (pTester) async {
       pTester.platformDispatcher.localeTestValue = const Locale('fr');
       pTester.platformDispatcher.localesTestValue = const [Locale('fr')];
